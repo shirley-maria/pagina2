@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Página 2 | Uma estante de histórias</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+
+        <div class="marca">
+            <h1>Página <span>2</span></h1>
+            <p>uma estante de histórias</p>
+        </div>
+
+        <button type="button" id="btn-adicionar">
+            + Adicionar livro
+        </button>
+
+    </header>
+
+    <main>
+
+        <!-- INTRODUÇÃO -->
+        <section class="introducao">
+
+            <p class="destaque">BIBLIOTECA PESSOAL</p>
+
+            <h2>
+                Toda leitura deixa uma história.
+                <span>Esta é a sua.</span>
+            </h2>
+
+            <p>
+                Um espaço para guardar livros, acompanhar leituras
+                e registrar as histórias que fazem parte da sua vida.
+            </p>
+
+        </section>
+
+        <!-- ESTANTE DE LIVROS FÍSICOS -->
+        <section id="secao-biblioteca">
+
+            <div class="titulo-biblioteca">
+
+                <div>
+                    <p class="destaque">SEU ACERVO</p>
+                    <h2>Minha estante</h2>
+                </div>
+
+            </div>
+
+            <!-- BUSCA E FILTROS -->
+            <div class="controles-biblioteca">
+
+                <div class="campo-busca">
+                    <label for="busca">Buscar livros</label>
+
+                    <input
+                        type="search"
+                        id="busca"
+                        placeholder="Título ou autoria..."
+                    >
+                </div>
+
+                <div class="campo-filtro">
+                    <label for="filtro-genero">Gênero</label>
+
+                    <select id="filtro-genero">
+                        <option value="">Todos os gêneros</option>
+                    </select>
+                </div>
+
+                <div class="campo-filtro">
+                    <label for="filtro-status">Status de leitura</label>
+
+                    <select id="filtro-status">
+                        <option value="">Todos os status</option>
+                        <option value="LIDO">Lido</option>
+                        <option value="EM LEITURA">Em leitura</option>
+                        <option value="QUERO LER">Quero ler</option>
+                        <option value="PAUSADO">Pausado</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- ESTADO DA APLICAÇÃO -->
+            <p
+                id="app-estado"
+                class="app-estado"
+                aria-live="polite"
+            ></p>
+
+            <!-- LIVROS FÍSICOS -->
+            <div id="biblioteca" class="grade-livros"></div>
+
+            <!-- CARREGAR MAIS -->
+            <div class="carregar-mais">
+
+                <button
+                    type="button"
+                    id="btn-carregar-mais"
+                    hidden
+                >
+                    Carregar mais livros
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ESTANTE DE LIVROS DIGITAIS -->
+        <section id="secao-digitais" class="secao-digital">
+
+            <div class="titulo-biblioteca">
+
+                <div>
+                    <p class="destaque">LEITURAS EM QUALQUER LUGAR</p>
+                    <h2>Livros digitais</h2>
+
+                    <p class="descricao-digital">
+                        Sua biblioteca também vive nas telas.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="btn-adicionar-digital"
+                >
+                    + Adicionar digital
+                </button>
+
+            </div>
+
+            <!-- BUSCA E FILTROS DIGITAIS -->
+            <div class="controles-biblioteca">
+
+                <div class="campo-busca">
+                    <label for="busca-digital">Buscar livros</label>
+
+                    <input
+                        type="search"
+                        id="busca-digital"
+                        placeholder="Título ou autoria..."
+                    >
+                </div>
+
+                <div class="campo-filtro">
+                    <label for="filtro-genero-digital">Gênero</label>
+
+                    <select id="filtro-genero-digital">
+                        <option value="">Todos os gêneros</option>
+                    </select>
+                </div>
+
+                <div class="campo-filtro">
+                    <label for="filtro-status-digital">Status de leitura</label>
+
+                    <select id="filtro-status-digital">
+                        <option value="">Todos os status</option>
+                        <option value="LIDO">Lido</option>
+                        <option value="EM LEITURA">Em leitura</option>
+                        <option value="QUERO LER">Quero ler</option>
+                        <option value="PAUSADO">Pausado</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- ESTADO DA APLICAÇÃO -->
+            <p
+                id="app-estado-digital"
+                class="app-estado"
+                aria-live="polite"
+            ></p>
+
+            <!-- LIVROS DIGITAIS -->
+            <div
+                id="biblioteca-digital"
+                class="grade-digitais"
+            ></div>
+
+            <!-- CARREGAR MAIS -->
+            <div class="carregar-mais">
+
+                <button
+                    type="button"
+                    id="btn-carregar-mais-digital"
+                    hidden
+                >
+                    Carregar mais livros
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FORMULÁRIO COMPARTILHADO -->
+    <dialog id="modal-livro">
+
+        <div class="conteudo-modal">
+
+            <div class="cabecalho-modal">
+
+                <h2 id="modal-titulo">Adicionar livro</h2>
+
+                <button
+                    type="button"
+                    id="btn-fechar"
+                    aria-label="Fechar"
+                >
+                    ×
+                </button>
+
+            </div>
+
+            <form id="form-livro">
+
+                <!-- TÍTULO -->
+                <div class="campo-formulario">
+
+                    <label for="titulo">Título do livro</label>
+
+                    <input
+                        type="text"
+                        id="titulo"
+                        required
+                        maxlength="200"
+                        placeholder="Nome do livro"
+                    >
+
+                </div>
+
+                <!-- AUTORIA -->
+                <div class="campo-formulario">
+
+                    <label for="autoria">Autoria</label>
+
+                    <input
+                        type="text"
+                        id="autoria"
+                        required
+                        maxlength="200"
+                        placeholder="Nome da autora ou autor"
+                    >
+
+                </div>
+
+                <!-- EDITORA -->
+                <div class="campo-formulario">
+
+                    <label for="editora">Editora</label>
+
+                    <input
+                        type="text"
+                        id="editora"
+                        required
+                        maxlength="150"
+                        placeholder="Nome da editora"
+                    >
+
+                </div>
+
+                <!-- AVALIAÇÃO -->
+                <div class="campo-formulario">
+
+                    <label for="nota">Minha avaliação (opcional)</label>
+
+                    <input
+                        type="number"
+                        id="nota"
+                        min="0"
+                        max="5"
+                        step="0.5"
+                        placeholder="Deixe em branco se ainda não leu"
+                    >
+
+                </div>
+
+                <!-- CAPA -->
+                <div class="campo-formulario">
+
+                    <label for="capa">Caminho da capa</label>
+
+                    <input
+                        type="text"
+                        id="capa"
+                        required
+                        placeholder="Ex.: capas/p0001.jpg"
+                    >
+
+                </div>
+
+                <!-- GÊNERO -->
+                <div class="campo-formulario">
+
+                    <label for="genero">Gênero</label>
+
+                    <select id="genero" required>
+
+                        <option value="">Selecione um gênero</option>
+                        <option value="Romance">Romance</option>
+                        <option value="Ficção">Ficção</option>
+                        <option value="Fantasia">Fantasia</option>
+                        <option value="Ficção científica">Ficção científica</option>
+                        <option value="Suspense e mistério">Suspense e mistério</option>
+                        <option value="Biografia">Biografia</option>
+                        <option value="História">História</option>
+                        <option value="Poesia">Poesia</option>
+                        <option value="Desenvolvimento pessoal">Desenvolvimento pessoal</option>
+                        <option value="Outros">Outros</option>
+
+                    </select>
+
+                </div>
+
+                <!-- STATUS -->
+                <div class="campo-formulario">
+
+                    <label for="status">Status de leitura</label>
+
+                    <select id="status" required>
+
+                        <option value="QUERO LER">Quero ler</option>
+                        <option value="EM LEITURA">Em leitura</option>
+                        <option value="LIDO">Lido</option>
+                        <option value="PAUSADO">Pausado</option>
+
+                    </select>
+
+                </div>
+
+                <!-- AÇÕES -->
+                <div class="acoes-modal">
+
+                    <button
+                        type="button"
+                        id="btn-cancelar"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="btn-salvar"
+                    >
+                        Salvar livro
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+
+        <div class="rodape-conteudo">
+
+            <h2>Página <span>2</span></h2>
+
+            <p>Uma estante de histórias.</p>
+
+        </div>
+
+        <div class="rodape-final">
+
+            <p>
+                Feito para quem acredita que toda história merece continuar.
+            </p>
+
+            <span>© 2026 | Página 2 da Shirley Maria</span>
+
+        </div>
+
+    </footer>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
